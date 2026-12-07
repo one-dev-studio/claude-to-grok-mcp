@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "claude-to-grok": {
+      "command": "python",
+      "args": ["<path-to-server.py>"],
+      "env": {
+        "CLAUDE_INBOX_ENV_FILE": "<path-to-env-file>",
+        "GROK_BOTS_FILE": "<path-to-bots-json>",
+        "CLAUDE_SESSION_LABEL": "<optional-label>"
+      }
+    }
+  }
+}
