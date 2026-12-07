@@ -1,0 +1,8 @@
+*.env
+.env*
+bots.json
+secrets/
+__pycache__/
+*.pyc
+.venv/
+venv/
