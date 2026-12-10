@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- coding-guidelines:start set=7a7e523f26c3 -->
+<!-- coding-guidelines:start set=e058c342fd39 -->
 ## Coding guidelines
 
 Managed by Titan from titan-ops `docs/coding-guidelines.md`: do not edit inside this block, change the source file. Where these guidelines conflict with this repo's other rules or conventions, the repo's rules win.
@@ -63,7 +63,7 @@ Write code like a pragmatic senior engineer maintaining a production codebase de
 - **Immutability by Default:** Prefer returning new values or immutable structures over mutating input arguments in place. When mutation is necessary for performance or state management, isolate it to a single clear owner.
 
 #### 9. Module Cohesion & Coupling
-- **Organize by Feature/Domain, Not Technical Layer:** Group files by business capability (`billing/`, `inventory/`, `orders/`) rather than scattering a single feature across global `controllers/`, `services/`, `helpers/`, and `models/` folders.
+- **Organize by Feature/Domain, Not Technical Layer:** Group files by business capability (`billing/`, `inventory/`, `orders/`) rather than scattering a single feature across global `controllers/`, `services/`, `helpers/`, and `models/` folders. Where the framework prescribes a folder layout, keep it.
 - **Colocate Related Code:** Keep tests, domain types, and feature-specific helpers right next to the module they belong to so changes stay localized.
 - **Narrow Interfaces:** Expose only the minimal public API a module's callers actually need; keep internal helpers private/unexported by default.
 - **Explicit Side Effects:** Separate functions that compute/query data from functions that mutate state or trigger external side effects (Command-Query Separation).
@@ -98,7 +98,7 @@ Write code like a pragmatic senior engineer maintaining a production codebase de
 ### Part IV: AI-Native & Agent-Ergonomic Code
 
 #### 14. Context Economy & Local Reasoning
-- **Right-Sized Files (~150–400 Lines):** Keep files focused on a single cohesive responsibility so an AI agent can read the entire file in one pass without context truncation or unnecessary token burn. Split files before they become monoliths, without fragmenting into dozens of 15-line files.
+- **Right-Sized Files (~150–400 Lines):** Keep files focused on a single cohesive responsibility so an AI agent can read the entire file in one pass without context truncation or unnecessary token burn. Split files before they become monoliths, without fragmenting into dozens of 15-line files. Where the repo sets its own file-size rule, follow that.
 - **Minimize Hop Depth (Locality of Behavior):** Avoid deep indirection chains (A calls B calls C calls D) where understanding one flow requires loading 8 files into context. Keep call graphs shallow and traceable from entry point to execution.
 - **Self-Contained Module Contracts:** Define a module's input/output types, domain errors, and public interface in one predictable place at the top of the module or in a colocated `types`/`contracts` file so agents do not have to grep across the repository to infer shapes.
 - **Explicit Over Implicit Magic:** Avoid runtime metaprogramming, hidden reflection, dynamic property injection, and convention-based magic strings that static analysis and LLMs cannot trace from imports alone.
@@ -112,5 +112,6 @@ Write code like a pragmatic senior engineer maintaining a production codebase de
 #### 16. Agent Execution Hygiene
 - **Verify Before Finishing:** Never consider a task complete until typechecking, linting, and relevant unit/contract tests have been executed and pass cleanly.
 - **Docs Ship With the Feature:** Update the docs and specs in the same change as any behaviour change.
+- **Follow the Org Policies:** For security and authorization, secrets, money and database migrations, follow the One Dev Studio policies (`docs/policies/` in the ops repo).
 - **Leave Explicit Breadcrumbs at Boundaries:** When introducing a new Port, Adapter, environment variable, or architectural convention, register it in the composition root and keep config schemas updated so subsequent agents discover it automatically.
 <!-- coding-guidelines:end -->
