@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- coding-guidelines:start set=aec9db2dade5 -->
+<!-- coding-guidelines:start set=7a7e523f26c3 -->
 ## Coding guidelines
 
 Managed by Titan from titan-ops `docs/coding-guidelines.md`: do not edit inside this block, change the source file. Where these guidelines conflict with this repo's other rules or conventions, the repo's rules win.
@@ -20,10 +20,10 @@ Write code like a pragmatic senior engineer maintaining a production codebase de
 - **No Dead Fallbacks:** Do not write unreachable fallback branches for states that cannot happen in normal execution.
 
 #### 2. Internal Abstractions & Restraint
-- **Rule of Three Before Internal Abstracting:** Do not extract single-use internal helper functions, wrapper classes, base classes, or factories unless there are at least two concrete implementations or a genuine external/architectural boundary (see Section 7).
+- **Rule of Three Before Internal Abstracting:** Do not extract single-use internal helper functions, wrapper classes, base classes, or factories unless there are at least three concrete uses or a genuine external/architectural boundary (see Section 7).
 - **No Pass-Through Layers:** Never create functions or classes that only forward arguments to another function without adding transformation, validation, or orchestration.
 - **Prefer Data & Primitives Over Ceremony:** Use plain data structures, built-in language features, and standard library functions rather than custom utility wrappers or enterprise boilerplate for simple tasks.
-- **Solve Today's Requirement:** Do not add speculative configuration flags, unused parameters, plugin hooks, or "future-proofing" abstractions not required by the current task.
+- **Solve Today's Requirement:** Do not add speculative configuration flags, unused parameters, plugin hooks, or "future-proofing" abstractions not required by the current task. Settings and rollback switches that the project's rules require are not speculative.
 
 #### 3. Comments & Documentation
 - **Zero Narrator Comments:** Never write comments that describe *what* the code is doing when the code already reads clearly (e.g., `// Loop through users`, `// Return result`).
@@ -91,7 +91,7 @@ Write code like a pragmatic senior engineer maintaining a production codebase de
 
 #### 13. Evolution & Lifecycle
 - **Expand-and-Contract for Breaking Changes:** When changing database schemas, public APIs, or queue payloads, deploy additive changes first, migrate readers/writers, and remove old fields in a follow-up step so deployments remain zero-downtime.
-- **Delete Before Deprecating:** In internal codebases, update callers and delete obsolete code immediately rather than leaving `@deprecated` wrappers or feature flags behind after rollout.
+- **Delete Before Deprecating:** In internal codebases, update callers and delete obsolete code immediately rather than leaving `@deprecated` wrappers or feature flags behind after rollout, except rollback switches that the project's rules require.
 
 ---
 
@@ -111,5 +111,6 @@ Write code like a pragmatic senior engineer maintaining a production codebase de
 
 #### 16. Agent Execution Hygiene
 - **Verify Before Finishing:** Never consider a task complete until typechecking, linting, and relevant unit/contract tests have been executed and pass cleanly.
+- **Docs Ship With the Feature:** Update the docs and specs in the same change as any behaviour change.
 - **Leave Explicit Breadcrumbs at Boundaries:** When introducing a new Port, Adapter, environment variable, or architectural convention, register it in the composition root and keep config schemas updated so subsequent agents discover it automatically.
 <!-- coding-guidelines:end -->
